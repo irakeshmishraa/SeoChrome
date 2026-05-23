@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - SEO Dominator Pro</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <div class="app-container">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">S</div>
+        <span class="sidebar-brand">SEO Dominator Pro</span>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Analysis</div>
+          <a class="nav-item" href="audit.html"><span class="nav-item-icon">📋</span><span class="nav-item-text">Site Audit</span></a>
+          <a class="nav-item" href="keywords.html"><span class="nav-item-icon">🔑</span><span class="nav-item-text">Keywords</span></a>
+          <a class="nav-item" href="backlinks.html"><span class="nav-item-icon">🔗</span><span class="nav-item-text">Backlinks</span></a>
+          <a class="nav-item" href="rankings.html"><span class="nav-item-icon">📈</span><span class="nav-item-text">Rankings</span></a>
+          <a class="nav-item" href="competitors.html"><span class="nav-item-icon">🏆</span><span class="nav-item-text">Competitors</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Tools</div>
+          <a class="nav-item" href="reports.html"><span class="nav-item-icon">📄</span><span class="nav-item-text">Reports</span></a>
+          <a class="nav-item active" href="settings.html"><span class="nav-item-icon">⚙️</span><span class="nav-item-text">Settings</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="page-container">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Settings</h1>
+            <p class="page-subtitle">Configure your SEO Dominator Pro preferences</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary" id="btn-save-settings">💾 Save Settings</button>
+          </div>
+        </div>
+
+        <!-- General Settings -->
+        <div class="card mb-3">
+          <h3 class="card-title mb-3">General</h3>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Theme</label>
+              <select class="form-control" id="setting-theme">
+                <option value="dark">Dark Mode</option>
+                <option value="light">Light Mode</option>
+                <option value="auto">System Default</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Language</label>
+              <select class="form-control" id="setting-language">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="pt">Portuguese</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Default Country</label>
+              <select class="form-control" id="setting-country">
+                <option value="us">United States</option>
+                <option value="uk">United Kingdom</option>
+                <option value="ca">Canada</option>
+                <option value="au">Australia</option>
+                <option value="in">India</option>
+                <option value="de">Germany</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Export Format</label>
+              <select class="form-control" id="setting-export">
+                <option value="pdf">PDF</option>
+                <option value="csv">CSV</option>
+                <option value="xlsx">Excel</option>
+                <option value="json">JSON</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit Settings -->
+        <div class="card mb-3">
+          <h3 class="card-title mb-3">Audit & Monitoring</h3>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Auto Audit</label>
+              <select class="form-control" id="setting-auto-audit">
+                <option value="false">Disabled</option>
+                <option value="true">Enabled</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Audit Frequency</label>
+              <select class="form-control" id="setting-audit-freq">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notifications</label>
+              <select class="form-control" id="setting-notifications">
+                <option value="true">Enabled</option>
+                <option value="false">Disabled</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Rank Check Frequency</label>
+              <select class="form-control" id="setting-rank-freq">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account / Premium -->
+        <div class="card mb-3">
+          <h3 class="card-title mb-3">Account & Premium</h3>
+          <div class="d-flex align-center justify-between" style="padding:12px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+            <div>
+              <strong>Free Plan</strong>
+              <p class="text-muted fs-sm">100 pages audit, limited features</p>
+            </div>
+            <button class="btn btn-primary" id="btn-upgrade">⭐ Upgrade to Pro</button>
+          </div>
+          <div class="mt-3">
+            <div class="form-group">
+              <label class="form-label">API Key (for SaaS sync)</label>
+              <input type="text" class="form-control" id="setting-api-key" placeholder="Enter your API key">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Backend URL (optional)</label>
+              <input type="url" class="form-control" id="setting-backend-url" placeholder="https://your-dashboard.com/api">
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrations -->
+        <div class="card mb-3">
+          <h3 class="card-title mb-3">Integrations</h3>
+          <div class="grid-2">
+            <div class="d-flex align-center justify-between" style="padding:12px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+              <div>
+                <strong>Google Search Console</strong>
+                <p class="text-muted fs-sm">Connect for real search data</p>
+              </div>
+              <button class="btn btn-sm btn-secondary" id="btn-connect-gsc">Connect</button>
+            </div>
+            <div class="d-flex align-center justify-between" style="padding:12px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+              <div>
+                <strong>Google Analytics</strong>
+                <p class="text-muted fs-sm">Import traffic data</p>
+              </div>
+              <button class="btn btn-sm btn-secondary" id="btn-connect-ga">Connect</button>
+            </div>
+            <div class="d-flex align-center justify-between" style="padding:12px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+              <div>
+                <strong>Gmail (Outreach)</strong>
+                <p class="text-muted fs-sm">Email outreach campaigns</p>
+              </div>
+              <button class="btn btn-sm btn-secondary" id="btn-connect-gmail">Connect</button>
+            </div>
+            <div class="d-flex align-center justify-between" style="padding:12px;background:var(--bg-tertiary);border-radius:var(--radius-sm)">
+              <div>
+                <strong>Firebase Auth</strong>
+                <p class="text-muted fs-sm">User authentication</p>
+              </div>
+              <button class="btn btn-sm btn-secondary" id="btn-connect-firebase">Connect</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Management -->
+        <div class="card">
+          <h3 class="card-title mb-3">Data Management</h3>
+          <div class="d-flex gap-2">
+            <button class="btn btn-secondary" id="btn-export-data">📥 Export All Data</button>
+            <button class="btn btn-secondary" id="btn-import-data">📤 Import Data</button>
+            <button class="btn btn-danger" id="btn-clear-data">🗑️ Clear All Data</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

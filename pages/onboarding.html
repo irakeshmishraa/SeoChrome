@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome - SEO Dominator Pro</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .onboarding {
+      max-width: 640px;
+      width: 100%;
+      text-align: center;
+    }
+    .onboarding-logo {
+      width: 80px;
+      height: 80px;
+      background: var(--accent-gradient);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 900;
+      color: #fff;
+      margin: 0 auto 24px;
+      box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+    }
+    .onboarding h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .onboarding p {
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      font-size: 15px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+    .feature-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .feature-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .feature-title {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    .feature-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .onboarding-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    .shortcut-list {
+      margin-top: 24px;
+      padding: 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      text-align: left;
+    }
+    .shortcut-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .shortcut-item:last-child { border-bottom: none; }
+    .shortcut-key {
+      background: var(--bg-tertiary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="onboarding fade-in">
+    <div class="onboarding-logo">S</div>
+    <h1>Welcome to SEO Dominator Pro</h1>
+    <p>Your complete SEO toolkit right inside Chrome. Analyze any website, track rankings, research keywords, and dominate search results.</p>
+
+    <div class="features-grid">
+      <div class="feature-item">
+        <span class="feature-icon">📊</span>
+        <div>
+          <div class="feature-title">SEO Dashboard</div>
+          <div class="feature-desc">Instant SEO score and metrics for any page</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">📋</span>
+        <div>
+          <div class="feature-title">Site Audit</div>
+          <div class="feature-desc">Crawl up to 100+ pages for issues</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🔑</span>
+        <div>
+          <div class="feature-title">Keyword Research</div>
+          <div class="feature-desc">Discover keywords with volume & difficulty</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">📈</span>
+        <div>
+          <div class="feature-title">Rank Tracker</div>
+          <div class="feature-desc">Monitor keyword positions daily</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🔗</span>
+        <div>
+          <div class="feature-title">Backlink Analysis</div>
+          <div class="feature-desc">Analyze & build quality backlinks</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🏆</span>
+        <div>
+          <div class="feature-title">Competitor Analysis</div>
+          <div class="feature-desc">Spy on competitor strategies</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="onboarding-actions">
+      <button class="btn btn-primary btn-lg" onclick="window.close()">🚀 Get Started</button>
+      <button class="btn btn-secondary btn-lg" onclick="window.open(chrome.runtime.getURL('pages/settings.html'))">⚙️ Settings</button>
+    </div>
+
+    <div class="shortcut-list">
+      <h4 style="margin-bottom:8px;font-size:13px">Keyboard Shortcuts</h4>
+      <div class="shortcut-item">
+        <span>Open Extension</span>
+        <span class="shortcut-key">Ctrl+Shift+S</span>
+      </div>
+      <div class="shortcut-item">
+        <span>Quick SEO Audit</span>
+        <span class="shortcut-key">Ctrl+Shift+A</span>
+      </div>
+      <div class="shortcut-item">
+        <span>Toggle SEO Overlay</span>
+        <span class="shortcut-key">Ctrl+Shift+O</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,205 @@
+/**
+ * SEO Dominator Pro - Content Overlay Styles
+ */
+
+/* Overlay Container */
+#seo-dominator-overlay {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e0e0e0;
+}
+
+.seo-dom-overlay-panel {
+  width: 340px;
+  max-height: 80vh;
+  background: #1a1a2e;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.seo-dom-overlay-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  gap: 8px;
+}
+
+.seo-dom-overlay-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+  flex: 1;
+}
+
+.seo-dom-overlay-score {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.seo-dom-overlay-score.score-good {
+  background: rgba(72, 199, 142, 0.2);
+  color: #48c78e;
+}
+
+.seo-dom-overlay-score.score-ok {
+  background: rgba(255, 183, 77, 0.2);
+  color: #ffb74d;
+}
+
+.seo-dom-overlay-score.score-bad {
+  background: rgba(255, 82, 82, 0.2);
+  color: #ff5252;
+}
+
+.seo-dom-overlay-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 4px;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.seo-dom-overlay-close:hover {
+  opacity: 1;
+}
+
+.seo-dom-overlay-body {
+  padding: 12px;
+  overflow-y: auto;
+  max-height: 60vh;
+}
+
+.seo-dom-overlay-section {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.seo-dom-overlay-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.seo-dom-overlay-section h4 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888;
+  font-weight: 600;
+}
+
+.seo-dom-item {
+  padding: 4px 8px;
+  margin: 3px 0;
+  border-radius: 4px;
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.seo-dom-item.pass {
+  background: rgba(72, 199, 142, 0.1);
+  border-left: 3px solid #48c78e;
+}
+
+.seo-dom-item.fail {
+  background: rgba(255, 82, 82, 0.1);
+  border-left: 3px solid #ff5252;
+}
+
+.seo-dom-item.warn {
+  background: rgba(255, 183, 77, 0.1);
+  border-left: 3px solid #ffb74d;
+}
+
+.seo-dom-item.info {
+  background: rgba(100, 126, 234, 0.1);
+  border-left: 3px solid #667eea;
+}
+
+/* Notification Toast */
+.seo-dom-notification {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: seo-dom-slide-in 0.3s ease;
+}
+
+.seo-dom-notif-success {
+  background: #1b5e20;
+  color: #a5d6a7;
+  border: 1px solid #4caf50;
+}
+
+.seo-dom-notif-warning {
+  background: #4a3800;
+  color: #ffcc80;
+  border: 1px solid #ff9800;
+}
+
+.seo-dom-notif-info {
+  background: #1a237e;
+  color: #9fa8da;
+  border: 1px solid #3f51b5;
+}
+
+@keyframes seo-dom-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Heading Highlights */
+.seo-dom-highlight {
+  position: relative;
+}
+
+.seo-dom-highlight::after {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: #fff;
+  font-family: monospace;
+  z-index: 2147483646;
+}
+
+.seo-dom-highlight-h1::after { content: 'H1'; background: #ff4444; }
+.seo-dom-highlight-h2::after { content: 'H2'; background: #ff8800; }
+.seo-dom-highlight-h3::after { content: 'H3'; background: #ffcc00; color: #000; }
+.seo-dom-highlight-h4::after { content: 'H4'; background: #44cc44; }
+.seo-dom-highlight-h5::after { content: 'H5'; background: #4488ff; }
+.seo-dom-highlight-h6::after { content: 'H6'; background: #8844ff; }
+
+.seo-dom-highlight-img-bad::after { content: 'NO ALT'; background: #ff4444; }
+.seo-dom-highlight-img-ok::after { content: 'ALT OK'; background: #44cc44; }

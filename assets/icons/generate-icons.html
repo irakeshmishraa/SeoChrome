@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Icon Generator - SEO Dominator Pro</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #1a1a2e; color: #fff; }
+    canvas { border: 1px solid #333; margin: 10px; }
+    .info { color: #aaa; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>SEO Dominator Pro - Icon Generator</h1>
+  <p>Right-click each canvas and save as PNG for the respective size.</p>
+  
+  <div id="canvases"></div>
+  
+  <div class="info">
+    <p>Save these as:</p>
+    <ul>
+      <li>icon16.png (16x16)</li>
+      <li>icon32.png (32x32)</li>
+      <li>icon48.png (48x48)</li>
+      <li>icon128.png (128x128)</li>
+    </ul>
+  </div>
+
+  <script>
+    const sizes = [16, 32, 48, 128];
+    const container = document.getElementById('canvases');
+    
+    sizes.forEach(size => {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#667eea');
+      gradient.addColorStop(1, '#764ba2');
+      
+      // Rounded rect
+      const r = size * 0.15;
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(size - r, 0);
+      ctx.quadraticCurveTo(size, 0, size, r);
+      ctx.lineTo(size, size - r);
+      ctx.quadraticCurveTo(size, size, size - r, size);
+      ctx.lineTo(r, size);
+      ctx.quadraticCurveTo(0, size, 0, size - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+      ctx.fillStyle = gradient;
+      ctx.fill();
+      
+      // Letter "S"
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `bold ${size * 0.6}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('S', size / 2, size / 2 + size * 0.03);
+      
+      const label = document.createElement('div');
+      label.textContent = `${size}x${size}`;
+      label.style.color = '#aaa';
+      label.style.fontSize = '12px';
+      container.appendChild(label);
+      container.appendChild(canvas);
+    });
+  </script>
+</body>
+</html>

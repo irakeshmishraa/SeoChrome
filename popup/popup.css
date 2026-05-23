@@ -1,0 +1,177 @@
+/**
+ * SEO Dominator Pro - Popup-specific styles
+ */
+
+body {
+  width: 780px;
+  height: 560px;
+  overflow: hidden;
+}
+
+.popup-container {
+  width: 780px;
+  height: 560px;
+}
+
+.page-view {
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+
+.page-view.active {
+  display: block;
+}
+
+/* SERP Preview Styles */
+.serp-result {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+}
+
+.serp-result-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.serp-google {
+  background: #fff;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  font-family: Arial, sans-serif;
+}
+
+.serp-google-url {
+  font-size: 12px;
+  color: #202124;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.serp-google-url .favicon {
+  width: 16px;
+  height: 16px;
+  background: #ddd;
+  border-radius: 50%;
+}
+
+.serp-google-title {
+  font-size: 18px;
+  color: #1a0dab;
+  margin-bottom: 4px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.serp-google-title:hover {
+  text-decoration: underline;
+}
+
+.serp-google-desc {
+  font-size: 13px;
+  color: #4d5156;
+  line-height: 1.5;
+}
+
+.serp-counter {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.serp-counter-item {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.serp-counter-item.good {
+  background: rgba(72, 199, 142, 0.15);
+  color: var(--success);
+}
+
+.serp-counter-item.warn {
+  background: rgba(255, 183, 77, 0.15);
+  color: var(--warning);
+}
+
+.serp-counter-item.bad {
+  background: rgba(255, 82, 82, 0.15);
+  color: var(--danger);
+}
+
+/* Heading Tree */
+.heading-tree {
+  list-style: none;
+  font-size: 12px;
+}
+
+.heading-tree li {
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.heading-tree .tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: #fff;
+  min-width: 24px;
+  text-align: center;
+}
+
+.heading-tree .tag-h1 { background: #ff4444; }
+.heading-tree .tag-h2 { background: #ff8800; margin-left: 16px; }
+.heading-tree .tag-h3 { background: #ffcc00; color: #000; margin-left: 32px; }
+.heading-tree .tag-h4 { background: #44cc44; margin-left: 48px; }
+.heading-tree .tag-h5 { background: #4488ff; margin-left: 64px; }
+.heading-tree .tag-h6 { background: #8844ff; margin-left: 80px; }
+
+/* Speed gauge */
+.speed-metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.speed-metric:last-child {
+  border-bottom: none;
+}
+
+.speed-metric-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.speed-metric-value {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Quick audit item detail */
+.audit-detail {
+  padding: 8px 12px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  margin: 4px 0;
+  font-size: 12px;
+  border-left: 3px solid var(--border-color);
+}
+
+.audit-detail.pass { border-left-color: var(--success); }
+.audit-detail.fail { border-left-color: var(--danger); }
+.audit-detail.warn { border-left-color: var(--warning); }
+.audit-detail.info { border-left-color: var(--info); }

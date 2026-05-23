@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competitor Analysis - SEO Dominator Pro</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <div class="app-container">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">S</div>
+        <span class="sidebar-brand">SEO Dominator Pro</span>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Analysis</div>
+          <a class="nav-item" href="audit.html"><span class="nav-item-icon">📋</span><span class="nav-item-text">Site Audit</span></a>
+          <a class="nav-item" href="keywords.html"><span class="nav-item-icon">🔑</span><span class="nav-item-text">Keywords</span></a>
+          <a class="nav-item" href="backlinks.html"><span class="nav-item-icon">🔗</span><span class="nav-item-text">Backlinks</span></a>
+          <a class="nav-item" href="rankings.html"><span class="nav-item-icon">📈</span><span class="nav-item-text">Rankings</span></a>
+          <a class="nav-item active" href="competitors.html"><span class="nav-item-icon">🏆</span><span class="nav-item-text">Competitors</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Tools</div>
+          <a class="nav-item" href="reports.html"><span class="nav-item-icon">📄</span><span class="nav-item-text">Reports</span></a>
+          <a class="nav-item" href="settings.html"><span class="nav-item-icon">⚙️</span><span class="nav-item-text">Settings</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="page-container">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Competitor Analysis</h1>
+            <p class="page-subtitle">Compare your SEO performance against competitors</p>
+          </div>
+        </div>
+
+        <!-- Input -->
+        <div class="card mb-3">
+          <div class="d-flex gap-2">
+            <input type="text" class="form-control" id="comp-domain" placeholder="Enter competitor domain" style="flex:1">
+            <button class="btn btn-primary" id="btn-analyze-comp">🔍 Analyze</button>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div id="comp-results" class="hidden">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon primary">👥</div>
+              <div class="stat-content">
+                <div class="stat-value" id="comp-traffic">--</div>
+                <div class="stat-label">Est. Traffic</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon success">🔑</div>
+              <div class="stat-content">
+                <div class="stat-value" id="comp-keywords">--</div>
+                <div class="stat-label">Organic Keywords</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon info">🌐</div>
+              <div class="stat-content">
+                <div class="stat-value" id="comp-domains">--</div>
+                <div class="stat-label">Referring Domains</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <div class="tab active" data-tab="comp-keywords-tab">Top Keywords</div>
+            <div class="tab" data-tab="comp-pages-tab">Top Pages</div>
+            <div class="tab" data-tab="comp-gaps-tab">Keyword Gaps</div>
+          </div>
+
+          <div class="tab-content active" id="tab-comp-keywords-tab">
+            <div class="card">
+              <div class="table-container">
+                <table class="data-table">
+                  <thead><tr><th>Keyword</th><th>Position</th><th>Volume</th><th>Traffic</th></tr></thead>
+                  <tbody id="comp-keywords-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="tab-comp-pages-tab">
+            <div class="card">
+              <div class="table-container">
+                <table class="data-table">
+                  <thead><tr><th>URL</th><th>Traffic</th><th>Keywords</th></tr></thead>
+                  <tbody id="comp-pages-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="tab-comp-gaps-tab">
+            <div class="card">
+              <p class="text-muted mb-2">Keywords your competitor ranks for but you don't:</p>
+              <div class="table-container">
+                <table class="data-table">
+                  <thead><tr><th>Keyword</th><th>Their Position</th><th>Volume</th><th>Difficulty</th></tr></thead>
+                  <tbody id="comp-gaps-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="competitors.js"></script>
+</body>
+</html>

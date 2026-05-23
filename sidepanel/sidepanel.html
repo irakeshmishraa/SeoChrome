@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Dominator Pro - Side Panel</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <style>
+    body { padding: 16px; width: 100%; min-height: 100vh; }
+    .panel-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+    .panel-logo { width: 28px; height: 28px; background: var(--accent-gradient); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; color: #fff; }
+    .panel-title { font-size: 14px; font-weight: 700; }
+    .panel-section { margin-bottom: 16px; }
+    .panel-section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
+    .panel-metric { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-color); font-size: 12px; }
+    .panel-metric:last-child { border-bottom: none; }
+    .panel-metric-label { color: var(--text-secondary); }
+    .panel-metric-value { font-weight: 600; }
+    .panel-actions { display: flex; flex-direction: column; gap: 8px; }
+    .panel-actions .btn { width: 100%; justify-content: center; }
+  </style>
+</head>
+<body>
+  <div class="panel-header">
+    <div class="panel-logo">S</div>
+    <span class="panel-title">SEO Dominator Pro</span>
+  </div>
+
+  <div id="panel-content">
+    <div class="panel-section">
+      <div class="panel-section-title">Current Page</div>
+      <div id="panel-url" class="text-muted fs-sm mb-2" style="word-break:break-all">Loading...</div>
+      <div class="score-gauge score-good" style="width:80px;height:80px;margin:0 auto 12px">
+        <div class="score-gauge-inner">
+          <div class="score-gauge-value" id="panel-score" style="font-size:20px">--</div>
+          <div class="score-gauge-label">Score</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-section-title">Meta Tags</div>
+      <div class="panel-metric"><span class="panel-metric-label">Title</span><span class="panel-metric-value" id="p-title-len">--</span></div>
+      <div class="panel-metric"><span class="panel-metric-label">Description</span><span class="panel-metric-value" id="p-desc-len">--</span></div>
+      <div class="panel-metric"><span class="panel-metric-label">Canonical</span><span class="panel-metric-value" id="p-canonical">--</span></div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-section-title">Content</div>
+      <div class="panel-metric"><span class="panel-metric-label">Words</span><span class="panel-metric-value" id="p-words">--</span></div>
+      <div class="panel-metric"><span class="panel-metric-label">Headings</span><span class="panel-metric-value" id="p-headings">--</span></div>
+      <div class="panel-metric"><span class="panel-metric-label">Images</span><span class="panel-metric-value" id="p-images">--</span></div>
+      <div class="panel-metric"><span class="panel-metric-label">Links</span><span class="panel-metric-value" id="p-links">--</span></div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-section-title">Technical</div>
+      <div class="panel-metric"><span class="panel-metric-label">SSL</span><span class="panel-metric-value" id="p-ssl">--</span></div>
+      <div class="panel-metric"><span class="panel-metric-label">Mobile</span><span class="panel-metric-value" id="p-mobile">--</span></div>
+      <div class="panel-metric"><span class="panel-metric-label">Schema</span><span class="panel-metric-value" id="p-schema">--</span></div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-section-title">Actions</div>
+      <div class="panel-actions">
+        <button class="btn btn-primary btn-sm" id="btn-panel-audit">📋 Full Audit</button>
+        <button class="btn btn-secondary btn-sm" id="btn-panel-overlay">🔍 Toggle Overlay</button>
+        <button class="btn btn-secondary btn-sm" id="btn-panel-headings">📝 Show Headings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

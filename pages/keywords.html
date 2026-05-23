@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyword Research - SEO Dominator Pro</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <div class="app-container">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">S</div>
+        <span class="sidebar-brand">SEO Dominator Pro</span>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Analysis</div>
+          <a class="nav-item" href="audit.html"><span class="nav-item-icon">📋</span><span class="nav-item-text">Site Audit</span></a>
+          <a class="nav-item active" href="keywords.html"><span class="nav-item-icon">🔑</span><span class="nav-item-text">Keywords</span></a>
+          <a class="nav-item" href="backlinks.html"><span class="nav-item-icon">🔗</span><span class="nav-item-text">Backlinks</span></a>
+          <a class="nav-item" href="rankings.html"><span class="nav-item-icon">📈</span><span class="nav-item-text">Rankings</span></a>
+          <a class="nav-item" href="competitors.html"><span class="nav-item-icon">🏆</span><span class="nav-item-text">Competitors</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Tools</div>
+          <a class="nav-item" href="reports.html"><span class="nav-item-icon">📄</span><span class="nav-item-text">Reports</span></a>
+          <a class="nav-item" href="settings.html"><span class="nav-item-icon">⚙️</span><span class="nav-item-text">Settings</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="page-container">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Keyword Research</h1>
+            <p class="page-subtitle">Discover high-value keywords for your SEO strategy</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="btn-export-kw">📥 Export CSV</button>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="card mb-3">
+          <div class="d-flex gap-2">
+            <input type="text" class="form-control" id="kw-input" placeholder="Enter a keyword or phrase..." style="flex:1">
+            <select class="form-control" id="kw-country" style="width:150px">
+              <option value="us">United States</option>
+              <option value="uk">United Kingdom</option>
+              <option value="ca">Canada</option>
+              <option value="au">Australia</option>
+              <option value="in">India</option>
+              <option value="de">Germany</option>
+              <option value="fr">France</option>
+            </select>
+            <button class="btn btn-primary" id="btn-search-kw">🔍 Research</button>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div id="kw-results" class="hidden">
+          <!-- Overview Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon primary">📊</div>
+              <div class="stat-content">
+                <div class="stat-value" id="kw-volume">--</div>
+                <div class="stat-label">Search Volume</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon success">💰</div>
+              <div class="stat-content">
+                <div class="stat-value" id="kw-cpc">--</div>
+                <div class="stat-label">CPC</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon warning">🎯</div>
+              <div class="stat-content">
+                <div class="stat-value" id="kw-difficulty">--</div>
+                <div class="stat-label">Difficulty</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon info">📈</div>
+              <div class="stat-content">
+                <div class="stat-value" id="kw-competition">--</div>
+                <div class="stat-label">Competition</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trend Chart -->
+          <div class="card mb-3">
+            <div class="card-header">
+              <h3 class="card-title">Search Trend (12 months)</h3>
+            </div>
+            <div class="chart-container" id="kw-trend-chart"></div>
+          </div>
+
+          <!-- Keyword Tabs -->
+          <div class="tabs">
+            <div class="tab active" data-tab="related-kw">Related Keywords</div>
+            <div class="tab" data-tab="longtail-kw">Long-Tail</div>
+            <div class="tab" data-tab="question-kw">Questions</div>
+          </div>
+
+          <div class="tab-content active" id="tab-related-kw">
+            <div class="card">
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Keyword</th><th>Volume</th><th>CPC</th><th>Difficulty</th><th>Action</th></tr>
+                  </thead>
+                  <tbody id="related-kw-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="tab-longtail-kw">
+            <div class="card">
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Keyword</th><th>Volume</th><th>CPC</th><th>Difficulty</th><th>Action</th></tr>
+                  </thead>
+                  <tbody id="longtail-kw-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="tab-question-kw">
+            <div class="card">
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Question</th><th>Volume</th><th>Difficulty</th><th>Action</th></tr>
+                  </thead>
+                  <tbody id="question-kw-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="keywords.js"></script>
+</body>
+</html>

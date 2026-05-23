@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Dominator Pro</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container app-container">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">S</div>
+      </div>
+      <div class="sidebar-nav">
+        <a class="nav-item active" data-page="dashboard" title="Dashboard">
+          <span class="nav-item-icon">📊</span>
+        </a>
+        <a class="nav-item" data-page="onpage" title="On-Page SEO">
+          <span class="nav-item-icon">🔍</span>
+        </a>
+        <a class="nav-item" data-page="technical" title="Technical SEO">
+          <span class="nav-item-icon">⚙️</span>
+        </a>
+        <a class="nav-item" data-page="speed" title="Page Speed">
+          <span class="nav-item-icon">⚡</span>
+        </a>
+        <a class="nav-item" data-page="serp" title="SERP Preview">
+          <span class="nav-item-icon">🎯</span>
+        </a>
+        <a class="nav-item" href="../pages/audit.html" title="Full Audit" target="_blank">
+          <span class="nav-item-icon">📋</span>
+        </a>
+        <a class="nav-item" href="../pages/keywords.html" title="Keywords" target="_blank">
+          <span class="nav-item-icon">🔑</span>
+        </a>
+        <a class="nav-item" href="../pages/backlinks.html" title="Backlinks" target="_blank">
+          <span class="nav-item-icon">🔗</span>
+        </a>
+        <a class="nav-item" href="../pages/rankings.html" title="Rankings" target="_blank">
+          <span class="nav-item-icon">📈</span>
+        </a>
+        <a class="nav-item" href="../pages/competitors.html" title="Competitors" target="_blank">
+          <span class="nav-item-icon">🏆</span>
+        </a>
+        <a class="nav-item" href="../pages/reports.html" title="Reports" target="_blank">
+          <span class="nav-item-icon">📄</span>
+        </a>
+        <a class="nav-item" href="../pages/settings.html" title="Settings" target="_blank">
+          <span class="nav-item-icon">⚙️</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard Page -->
+      <div id="page-dashboard" class="page-view active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title" id="current-domain">Loading...</h1>
+            <p class="page-subtitle" id="current-url"></p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary btn-sm" id="btn-refresh" title="Refresh">🔄</button>
+            <button class="btn btn-primary btn-sm" id="btn-full-audit">Full Audit</button>
+          </div>
+        </div>
+
+        <!-- SEO Score -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="score-gauge" id="seo-score-gauge">
+              <div class="score-gauge-inner">
+                <div class="score-gauge-value" id="seo-score">--</div>
+                <div class="score-gauge-label">SEO Score</div>
+              </div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon primary">🌐</div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-da">--</div>
+              <div class="stat-label">Domain Authority</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon success">📄</div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-pa">--</div>
+              <div class="stat-label">Page Authority</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon info">🔗</div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-backlinks">--</div>
+              <div class="stat-label">Backlinks</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Row 2 -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon warning">🔑</div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-keywords">--</div>
+              <div class="stat-label">Organic Keywords</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon success">👥</div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-traffic">--</div>
+              <div class="stat-label">Est. Monthly Traffic</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon primary">⚡</div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-speed">--</div>
+              <div class="stat-label">Load Time</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" id="ssl-icon">🔒</div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-ssl">--</div>
+              <div class="stat-label">SSL Status</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Issues -->
+        <div class="card mt-3">
+          <div class="card-header">
+            <h3 class="card-title">Quick Issues</h3>
+            <span class="badge badge-danger" id="issue-count">0</span>
+          </div>
+          <ul class="issue-list" id="quick-issues">
+            <li class="empty-state">
+              <div class="loading-spinner" style="margin:0 auto"></div>
+              <p class="mt-2 text-muted">Analyzing page...</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- On-Page SEO -->
+      <div id="page-onpage" class="page-view">
+        <div class="page-header">
+          <h1 class="page-title">On-Page SEO</h1>
+        </div>
+
+        <div class="tabs">
+          <div class="tab active" data-tab="meta">Meta Tags</div>
+          <div class="tab" data-tab="headings">Headings</div>
+          <div class="tab" data-tab="content">Content</div>
+          <div class="tab" data-tab="images">Images</div>
+          <div class="tab" data-tab="links">Links</div>
+        </div>
+
+        <div class="tab-content active" id="tab-meta">
+          <div class="card" id="meta-analysis">
+            <div class="loading-spinner" style="margin:0 auto"></div>
+          </div>
+        </div>
+        <div class="tab-content" id="tab-headings">
+          <div class="card" id="headings-analysis">
+            <div class="loading-spinner" style="margin:0 auto"></div>
+          </div>
+        </div>
+        <div class="tab-content" id="tab-content">
+          <div class="card" id="content-analysis">
+            <div class="loading-spinner" style="margin:0 auto"></div>
+          </div>
+        </div>
+        <div class="tab-content" id="tab-images">
+          <div class="card" id="images-analysis">
+            <div class="loading-spinner" style="margin:0 auto"></div>
+          </div>
+        </div>
+        <div class="tab-content" id="tab-links">
+          <div class="card" id="links-analysis">
+            <div class="loading-spinner" style="margin:0 auto"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical SEO -->
+      <div id="page-technical" class="page-view">
+        <div class="page-header">
+          <h1 class="page-title">Technical SEO</h1>
+        </div>
+        <div class="card" id="technical-analysis">
+          <div class="loading-spinner" style="margin:0 auto"></div>
+        </div>
+      </div>
+
+      <!-- Speed -->
+      <div id="page-speed" class="page-view">
+        <div class="page-header">
+          <h1 class="page-title">Page Speed</h1>
+        </div>
+        <div class="card" id="speed-analysis">
+          <div class="loading-spinner" style="margin:0 auto"></div>
+        </div>
+      </div>
+
+      <!-- SERP Preview -->
+      <div id="page-serp" class="page-view">
+        <div class="page-header">
+          <h1 class="page-title">SERP Preview</h1>
+        </div>
+        <div class="card" id="serp-preview">
+          <div class="loading-spinner" style="margin:0 auto"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

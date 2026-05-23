@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - SEO Dominator Pro</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <div class="app-container">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">S</div>
+        <span class="sidebar-brand">SEO Dominator Pro</span>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Analysis</div>
+          <a class="nav-item" href="audit.html"><span class="nav-item-icon">📋</span><span class="nav-item-text">Site Audit</span></a>
+          <a class="nav-item" href="keywords.html"><span class="nav-item-icon">🔑</span><span class="nav-item-text">Keywords</span></a>
+          <a class="nav-item" href="backlinks.html"><span class="nav-item-icon">🔗</span><span class="nav-item-text">Backlinks</span></a>
+          <a class="nav-item" href="rankings.html"><span class="nav-item-icon">📈</span><span class="nav-item-text">Rankings</span></a>
+          <a class="nav-item" href="competitors.html"><span class="nav-item-icon">🏆</span><span class="nav-item-text">Competitors</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Tools</div>
+          <a class="nav-item active" href="reports.html"><span class="nav-item-icon">📄</span><span class="nav-item-text">Reports</span></a>
+          <a class="nav-item" href="settings.html"><span class="nav-item-icon">⚙️</span><span class="nav-item-text">Settings</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="page-container">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Reports & Export</h1>
+            <p class="page-subtitle">Generate and download SEO reports</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary" id="btn-generate-report">🚀 Generate Report</button>
+          </div>
+        </div>
+
+        <!-- Report Types -->
+        <div class="grid-3 mb-3">
+          <div class="card" style="cursor:pointer" onclick="generateReport('full-audit')">
+            <div class="stat-icon primary mb-2">📋</div>
+            <h4 class="card-title">Full Site Audit</h4>
+            <p class="text-muted fs-sm">Complete SEO health report with all issues and recommendations</p>
+          </div>
+          <div class="card" style="cursor:pointer" onclick="generateReport('keyword')">
+            <div class="stat-icon success mb-2">🔑</div>
+            <h4 class="card-title">Keyword Report</h4>
+            <p class="text-muted fs-sm">Keyword rankings, volumes, and trends analysis</p>
+          </div>
+          <div class="card" style="cursor:pointer" onclick="generateReport('backlink')">
+            <div class="stat-icon info mb-2">🔗</div>
+            <h4 class="card-title">Backlink Report</h4>
+            <p class="text-muted fs-sm">Backlink profile analysis with link quality metrics</p>
+          </div>
+          <div class="card" style="cursor:pointer" onclick="generateReport('competitor')">
+            <div class="stat-icon warning mb-2">🏆</div>
+            <h4 class="card-title">Competitor Report</h4>
+            <p class="text-muted fs-sm">Side-by-side comparison with competitor domains</p>
+          </div>
+          <div class="card" style="cursor:pointer" onclick="generateReport('ranking')">
+            <div class="stat-icon danger mb-2">📈</div>
+            <h4 class="card-title">Ranking Report</h4>
+            <p class="text-muted fs-sm">Position tracking history and trend analysis</p>
+          </div>
+          <div class="card" style="cursor:pointer" onclick="generateReport('white-label')">
+            <div class="stat-icon primary mb-2">🏷️</div>
+            <h4 class="card-title">White-Label Report</h4>
+            <p class="text-muted fs-sm">Custom branded reports for client delivery (Premium)</p>
+          </div>
+        </div>
+
+        <!-- Export Options -->
+        <div class="card mb-3">
+          <div class="card-header">
+            <h3 class="card-title">Export Settings</h3>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label class="form-label">Format</label>
+              <select class="form-control" id="export-format">
+                <option value="pdf">PDF Report</option>
+                <option value="csv">CSV Data</option>
+                <option value="xlsx">Excel (XLSX)</option>
+                <option value="json">JSON Data</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date Range</label>
+              <select class="form-control" id="export-range">
+                <option value="7">Last 7 days</option>
+                <option value="30" selected>Last 30 days</option>
+                <option value="90">Last 90 days</option>
+                <option value="365">Last year</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Domain</label>
+              <input type="text" class="form-control" id="export-domain" placeholder="yourdomain.com">
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Reports -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Recent Reports</h3>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead><tr><th>Report</th><th>Domain</th><th>Date</th><th>Format</th><th>Action</th></tr></thead>
+              <tbody id="reports-table-body">
+                <tr><td colspan="5" class="text-muted" style="text-align:center">No reports generated yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="reports.js"></script>
+</body>
+</html>
